@@ -4,6 +4,8 @@ Lo que ve el satélite contra lo que se declara: cada antorcha de gas que la NAS
 
 Hecho en el Supabase Builder Day Rosario (10/12/2026).
 
+**En vivo:** https://testigo-orbital.vercel.app/
+
 ## Cómo usa Supabase
 
 - **Database + PostGIS:** tablas `antorchas`, `puntos_venteo` y `votos`. La vista `antorchas_cruce` calcula, para cada antorcha, la distancia al punto declarado más cercano (`<->` con índice GiST).
