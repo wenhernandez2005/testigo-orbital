@@ -62,3 +62,11 @@ cross join lateral (
 ) p;
 
 grant select on public.antorchas_cruce to anon, authenticated;
+
+-- Puntos declarados con lon/lat para el mapa
+create view public.puntos_mapa with (security_invoker = true) as
+select id, nombre, tipo,
+       extensions.st_x(geom::extensions.geometry) as lon,
+       extensions.st_y(geom::extensions.geometry) as lat
+from public.puntos_venteo;
+grant select on public.puntos_mapa to anon, authenticated;

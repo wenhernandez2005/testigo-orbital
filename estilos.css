@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #070910; color: #f2f4f8; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+#mapa { position: fixed; inset: 0; }
+
+.panel { position: fixed; top: 20px; left: 20px; width: min(420px, calc(100vw - 40px)); z-index: 2;
+  background: rgba(7, 9, 16, .82); border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; padding: 20px 22px; backdrop-filter: blur(10px); }
+.arriba { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9aa3b8; }
+h1 { margin: 10px 0 10px; font-size: clamp(24px, 3vw, 34px); line-height: 1.08; letter-spacing: -.5px; }
+h1 #n-sin { color: #ff6a3d; }
+.bajada { margin: 0; color: #c7cddb; font-size: 15px; line-height: 1.45; }
+.leyenda { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; color: #b6bdcc; }
+.leyenda span { display: flex; align-items: center; gap: 8px; }
+.leyenda i { width: 10px; height: 10px; border-radius: 50%; }
+.roja { background: #ff3d2e; box-shadow: 0 0 8px #ff3d2e; }
+.naranja { background: #ffa24a; }
+.celeste { background: #4fd1e8; }
+.pista { margin: 14px 0 0; font-weight: 600; color: #ffd2c2; }
+
+.voto { position: fixed; top: 20px; right: 20px; width: min(360px, calc(100vw - 40px)); z-index: 3;
+  background: #fbfbfa; color: #1b1c20; border-radius: 18px; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.voto[hidden] { display: none; }
+.voto .arriba { color: #6d7280; }
+.voto h2 { margin: 8px 0 4px; font-size: 21px; line-height: 1.2; }
+.dato { margin: 0; color: #4d525e; font-size: 14px; }
+.pregunta { margin: 16px 0 8px; font-weight: 700; }
+.opciones { display: grid; gap: 8px; }
+.opciones button { text-align: left; font: inherit; font-size: 15px; font-weight: 600; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid #e2e3e8; background: #fff; color: inherit; cursor: pointer; }
+.opciones button:hover { border-color: #ff6a3d; }
+.opciones button:disabled { opacity: .5; cursor: default; }
+.cerrar { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e2e3e8; background: #fff; font-size: 18px; cursor: pointer; }
+.resultados { display: grid; gap: 6px; margin-top: 14px; font-size: 13px; }
+.fila { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; }
+.barra { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: #eceef2; overflow: hidden; }
+.barra i { display: block; height: 100%; background: #ff6a3d; transition: width .6s; }
+
+.vivo { position: fixed; bottom: 18px; left: 20px; z-index: 2; background: rgba(7, 9, 16, .82); border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; color: #c7cddb; }
+.vivo b { color: #fff; font-size: 16px; }
+.vivo.pulso { animation: pulso .8s; }
+@keyframes pulso { 30% { background: #ff6a3d; color: #fff; } }
+
+.maplibregl-ctrl-attrib { font-size: 10px; }
+
+@media (max-width: 700px) {
+  .panel { top: 10px; left: 10px; width: calc(100vw - 20px); padding: 14px 16px; }
+  .bajada, .leyenda { display: none; }
+  h1 { font-size: 22px; }
+  .voto { top: auto; bottom: 0; right: 0; left: 0; width: auto; border-radius: 18px 18px 0 0; max-height: 70vh; overflow-y: auto; }
+  .vivo { bottom: auto; top: 150px; left: 10px; }
+}

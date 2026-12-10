@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testigo Orbital · lo que ve el satélite contra lo que se declara</title>
+<meta name="description" content="Las antorchas de gas que la NASA vio esta semana en Vaca Muerta, cruzadas con los puntos de venteo declarados. Tocá una y votá qué es.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ff6a3d'/%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23ffd2c2' stroke-width='2'/%3E%3C/svg%3E">
+<link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
+<link href="estilos.css" rel="stylesheet">
+</head>
+<body>
+<div id="mapa"></div>
+
+<section class="panel">
+  <p class="arriba">Testigo Orbital · Vaca Muerta · últimos 7 días</p>
+  <h1><span id="n-sin">…</span> de <span id="n-total">…</span> antorchas no tienen un punto de venteo declarado cerca</h1>
+  <p class="bajada">La NASA ve cada antorcha de gas desde el espacio. Las crucé con los <span id="n-puntos">…</span> puntos de venteo que las empresas declararon ante la Secretaría de Energía. Más de 3 km de distancia = algo que nadie explicó todavía.</p>
+  <div class="leyenda">
+    <span><i class="roja"></i>Sin punto declarado a menos de 3 km</span>
+    <span><i class="naranja"></i>Con su punto declarado</span>
+    <span><i class="celeste"></i>Punto de venteo declarado</span>
+  </div>
+  <p class="pista">Tocá una antorcha roja y votá qué creés que es.</p>
+</section>
+
+<aside class="voto" id="voto" hidden>
+  <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+  <p class="arriba" id="v-fecha"></p>
+  <h2 id="v-titulo"></h2>
+  <p class="dato" id="v-dato"></p>
+  <p class="pregunta">¿Qué es esta antorcha?</p>
+  <div class="opciones" id="opciones">
+    <button data-r="pozo_nuevo">Un pozo nuevo sin declarar</button>
+    <button data-r="planta_tercero">Una planta de otra empresa</button>
+    <button data-r="registro_mal">Está declarado, el registro está mal</button>
+    <button data-r="no_se">No sé</button>
+  </div>
+  <div class="resultados" id="resultados"></div>
+</aside>
+
+<div class="vivo" id="vivo"><b id="n-votos">0</b> votos de la sala, en vivo</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
